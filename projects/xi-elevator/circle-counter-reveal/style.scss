@@ -1,6 +1,6 @@
 @charset "UTF-8";
-@use "@common/scss/variables" as *;
-@use "@common/scss/mixins" as *;
+@use "@common/scss/base/variables" as *;
+@use "@common/scss/base/mixins" as *;
 
 .sec_intro {
     overflow: hidden;
@@ -213,6 +213,40 @@
         .circle_list {
             flex-direction: column;
             align-items: center;
+        }
+    }
+}
+
+.sec_video_list {
+    padding: to_vw(160) 0;
+    .sec_inner {
+        max-width: to_vw(1240);
+        margin: 0 auto;
+    }
+    
+    ul {
+        display: flex;
+        flex-direction: column;
+        
+        li {
+            display: flex;
+            
+            &:nth-of-type(odd) {
+                flex-direction: row-reverse;
+            }
+        }
+    }
+    
+    .video {
+        width: to_vw(600);
+        aspect-ratio: 4 / 3;
+        border-radius: 24px;
+        overflow: hidden;
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
     }
 }

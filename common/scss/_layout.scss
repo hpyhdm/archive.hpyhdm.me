@@ -1,6 +1,6 @@
 @charset "UTF-8";
-@use "variables" as *;
-@use "mixins" as *;
+@use "base/variables" as *;
+@use "base/mixins" as *;
 
 // Base values for to_vw() — design width 1920, fixed px at tablet and below
 // to_vw() 기준값 — 디자인 너비 1920, tablet 이하에서는 px 고정

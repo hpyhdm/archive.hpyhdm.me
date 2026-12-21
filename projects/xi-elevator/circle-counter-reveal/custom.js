@@ -37,6 +37,24 @@ function secIntroVideo() {
     });
 }
 
+// .sec_video_list — play each video only while it is on screen (all sizes)
+// .sec_video_list — 각 영상이 화면에 보일 때만 재생 (모든 화면 크기)
+function secVideoListVideo() {
+    const section = document.querySelector(".sec_video_list");
+    const videos = section.querySelectorAll("video");
+
+    videos.forEach((video) => {
+        ScrollTrigger.create({
+            trigger: video.parentElement, // .video box / .video 박스 기준
+            start: "top bottom", // box top reaches viewport bottom / 박스 상단이 화면 하단에 닿을 때
+            end: "bottom top",   // box bottom leaves viewport top / 박스 하단이 화면 상단을 벗어날 때
+            markers: false,
+            refreshPriority: -1, // measured after the intro pin / 인트로 pin 다음에 계산
+            onToggle: ({ isActive }) => controlVideo(video, isActive), // enter/leave both ways / 위아래 진입·이탈 모두
+        });
+    });
+}
+
 // .sec_intro — pinned circle motion (PC only)
 // .sec_intro — 고정된 상태에서 원 모션 (PC 전용)
 function secIntroMotion() {
@@ -102,3 +120,4 @@ mm.add("(min-width: 1025px)", () => {
 // Create after the pin so the end position includes the pinned distance.
 // pin보다 나중에 만들어야 고정된 구간까지 포함해서 end 위치가 계산됨
 secIntroVideo();
+secVideoListVideo();
